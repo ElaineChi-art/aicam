@@ -29,7 +29,7 @@ async function select(id, { keepSample = false } = {}) {
   C.$('#sampleBtn').hidden = !(m.samples && m.samples.length);
   refreshShutter();
   try { await m.enter?.(api); } catch (e) { C.toast(C.errMsg(e), 4000); console.error(e); }
-  if (S.mode === m && m.samples?.length && !m.noAutoSample) await loadSample(S.sample[m.id] || 0);
+  if (S.mode === m && !S.live && m.samples?.length && !m.noAutoSample) await loadSample(S.sample[m.id] || 0);
 }
 function refreshShutter() {
   const m = S.mode; shutter.className = 'shutter ' + (S.live ? 'go' : 'cam');
@@ -44,7 +44,7 @@ async function loadSample(i) {
   const s = list[i];
   try {
     const cnv = await C.busy('載入範例照片…', () => C.urlToCanvas(s.src, m.maxSide || 2400));
-    if (S.mode !== m) return;
+    if (S.mode !== m || S.live) return;
     await m.onPhoto(cnv, { sample: s, api });
   } catch (e) { C.toast(C.errMsg(e), 4000); console.error(e); }
 }

@@ -1,5 +1,5 @@
 // 離線快取：程式外殼「先上網、失敗用快取」；函式庫、模型、範例「先用快取」（很大，下載一次就好）
-const V = 'aicam-v1';
+const V = 'aicam-v2';
 const SHELL = ['./', 'index.html', 'css/app.css', 'js/app.js', 'js/core.js', 'js/libs.js', 'js/cvutil.js', 'js/about.js', 'js/yolo.js', 'js/plate.js',
   'js/modes/scan.js', 'js/modes/portrait.js', 'js/modes/filters.js', 'js/modes/detect.js', 'js/modes/plate.js', 'js/modes/gesture.js', 'js/modes/guard.js', 'js/modes/digits.js', 'js/modes/lab.js',
   'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-180.png'];
