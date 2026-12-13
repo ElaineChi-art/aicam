@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#08090c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="AI 相機">
+<meta name="description" content="一個 App 搞定：文件掃描＋文字辨識、人像美顏、濾鏡修復、AI 物件辨識、車牌辨識停車場、手勢快門與手勢遊戲、照片防偽浮水印、手寫數字辨識。全部在你的手機上運算，照片不會上傳。">
+<title>AI 相機</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div id="app">
+  <header class="top">
+    <button class="brand" id="aboutBtn" aria-label="關於 AI 相機">
+      <span class="logo" aria-hidden="true"></span><b>AI 相機</b>
+    </button>
+    <div class="top-mid"><span class="chip" id="modeChip"></span></div>
+    <div class="top-right">
+      <button class="icon-btn" id="galleryBtn" aria-label="我的作品"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg><span class="badge" id="galleryCount" hidden></span></button>
+      <button class="icon-btn" id="helpBtn" aria-label="這個模式怎麼用"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.4 2.4c-.6.3-1 .8-1 1.5v.6"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></svg></button>
+    </div>
+  </header>
+
+  <main class="stage" id="stage">
+    <video id="video" playsinline muted autoplay></video>
+    <canvas id="view"></canvas>
+    <canvas id="overlay"></canvas>
+    <div class="compare" id="compare" hidden>
+      <div class="cmp-line" id="cmpLine"><span class="cmp-knob"><svg viewBox="0 0 24 24"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span></div>
+      <span class="cmp-tag left">原圖</span><span class="cmp-tag right">效果</span>
+    </div>
+    <div class="hud" id="hud"></div>
+    <div class="busy" id="busy" hidden><div class="spinner"></div><p id="busyText">處理中…</p><div class="bar"><i id="busyBar"></i></div></div>
+    <div class="empty" id="empty" hidden></div>
+    <div class="countdown" id="countdown" hidden></div>
+    <div class="flash" id="flash"></div>
+  </main>
+
+  <aside class="panel" id="panel" aria-label="控制面板"></aside>
+
+  <footer class="dock">
+    <nav class="modes" id="modes" aria-label="模式"></nav>
+    <div class="controls">
+      <button class="ctl" id="pickBtn" aria-label="選照片"><span class="thumb" id="pickThumb"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg></span><small>照片</small></button>
+      <button class="shutter" id="shutter" aria-label="拍照"><i></i></button>
+      <button class="ctl" id="sampleBtn" aria-label="換範例照片"><span class="thumb"><svg viewBox="0 0 24 24"><path d="M12 3l2.2 5.2L20 9l-4.4 3.8L17 19l-5-3-5 3 1.4-6.2L4 9l5.8-.8z"/></svg></span><small>範例</small></button>
+      <button class="ctl" id="flipBtn" aria-label="切換前後鏡頭" hidden><span class="thumb"><svg viewBox="0 0 24 24"><path d="M4 9a8 8 0 0 1 14-3l2 2M20 15a8 8 0 0 1-14 3l-2-2"/><path d="M20 4v4h-4M4 20v-4h4"/></svg></span><small>翻轉</small></button>
+    </div>
+  </footer>
+
+  <input type="file" id="file" accept="image/*" hidden>
+  <input type="file" id="fileVideo" accept="video/*" hidden>
+</div>
+
+<div class="sheet-wrap" id="sheetWrap" hidden>
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true">
+    <button class="sheet-x" id="sheetClose" aria-label="關閉">✕</button>
+    <div id="sheetBody"></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<noscript>這個 App 需要開啟 JavaScript。</noscript>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

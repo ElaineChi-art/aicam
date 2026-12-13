@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="robots" content="noindex">
+<title>叢林突擊（測試頁）</title>
+<style>
+  html, body { margin: 0; background: #0b0f14; color: #e5e7eb; font-family: "PingFang TC", "Noto Sans TC", system-ui, sans-serif; }
+  main { max-width: 1200px; margin: 0 auto; padding: 12px; }
+  canvas { display: block; width: 100%; border-radius: 14px; touch-action: none; background: #111; }
+  .pad { display: flex; justify-content: space-between; gap: 12px; margin-top: 12px; user-select: none; -webkit-user-select: none; }
+  .pad div { display: flex; gap: 10px; }
+  button { font: 600 18px inherit; font-family: inherit; color: #fff; background: #1f2937; border: 1px solid #374151; border-radius: 14px; min-width: 72px; height: 60px; touch-action: none; }
+  button.on { background: #16a34a; border-color: #22c55e; }
+  #fire { background: #b91c1c; } #fire.on { background: #ef4444; }
+  #st { margin-top: 10px; font-size: 14px; color: #9ca3af; }
+</style>
+</head>
+<body>
+<main>
+  <canvas id="c"></canvas>
+  <div class="pad">
+    <div><button data-k="left">←</button><button data-k="right">→</button></div>
+    <div><button data-k="jump">跳</button><button data-k="fire" id="fire">開火</button></div>
+  </div>
+  <div id="st"></div>
+</main>
+<script type="module">
+  import { createGame } from './game.js';
+  const st = document.getElementById('st');
+  const g = createGame(document.getElementById('c'), { onEvent: (n, d) => { window.__events = (window.__events || []).concat([[n, d]]); } });
+  window.game = g; g.start();
+  const held = { left: false, right: false, jump: false, fire: false };
+  document.querySelectorAll('button[data-k]').forEach(b => {
+    const k = b.dataset.k;
+    const set = v => { held[k] = v; b.classList.toggle('on', v); g.setInput(held); };
+    b.addEventListener('pointerdown', e => { e.preventDefault(); b.setPointerCapture(e.pointerId); set(true); });
+    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(t => b.addEventListener(t, () => set(false)));
+  });
+  setInterval(() => { const s = g.state(); st.textContent = `場景：${s.scene}　分數：${s.score}　HP：${s.hp}`; }, 200);
+</script>
+</body>
+</html>
